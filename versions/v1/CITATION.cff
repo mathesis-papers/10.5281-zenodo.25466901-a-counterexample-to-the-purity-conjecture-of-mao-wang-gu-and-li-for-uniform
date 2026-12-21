@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-21"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/mao-wang-gu-li-2026-uniform-purity-certification?version=1"
+license: "CC-BY-4.0"

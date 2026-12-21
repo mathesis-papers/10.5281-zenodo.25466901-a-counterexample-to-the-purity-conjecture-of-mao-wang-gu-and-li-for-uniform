@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Quantum state certification; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\lean}[1]{\href{https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/#1.lean}{\texttt{#1.lean}}}
+\title{A counterexample to the purity conjecture of\\
+Mao, Wang, Gu and Li for uniform certification}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Conjecture~2 of Mao, Wang, Gu and Li (arXiv:2508.09259v2,
+Supplementary Materials, p.~2, Two Conjectures) for finite-copy uniform
+certification at linked fidelity thresholds by constructing a six-qubit
+singlet and a rank-two state with identical laws in every common basis.
+Two bases determine the singlet among pure states.
+The rank-two state has fidelity $5132119/9546430$.
+For each fixed rejection cutoff strictly between this value and one,
+appending zero qubits gives a test under purity with a constant copy
+bound for all sufficiently large registers.
+\end{abstract}
+
+\section{The purity promise}
+Mao, Wang, Gu and Li state the following conjecture
+\cite[Supplementary Materials, p.~2]{mao}.
+\begin{quote}
+Conjecture 2. If a state can be uniformly certified under the condition
+that the state is pure, the condition can be removed.
+\end{quote}
+We give a family for which the purity condition is essential. Even complete
+knowledge of the allowed probabilities can single out one pure state and
+still admit a mixed state far from it.
+
+A uniform measurement applies $U^{\otimes N}$ for a single $U\in U(2)$
+and reads the labelled computational string in $\{0,1\}^N$
+\cite[Definition~1, p.~2]{mao}. Each trial uses an independent copy of
+one density matrix $\rho$ (positive semidefinite of trace one).
+The choice of $U$ may depend on previous outcomes and classical randomness.
+For a unit target $v\in(\mathbb C^2)^{\otimes N}$ put $F=v^*\rho v$.
+We use the cutoffs of \cite[Theorem~1, p.~4]{mao}. For fixed
+$0<\epsilon<1/(64N^2)$ a test must satisfy
+\[
+ F>1-\epsilon\ \Longrightarrow\ \Pr(\text{accept})\ge 2/3,\qquad
+ F<1-8N\sqrt\epsilon\ \Longrightarrow\ \Pr(\text{accept})\le 1/3.
+\]
+Certification means such a test exists using finitely many copies,
+with both conditions restricted to pure inputs when purity is promised.
+The conjecture itself specifies no rate.
+
+\begin{theorem}\label{main}
+There exists a six-qubit unit vector $\psi$ for which the following holds.
+Fix a cutoff $5132119/9546430<q<1$ and set $\epsilon=(1-q)^2/(64N^2)$.
+For all sufficiently large $N$ the target $\psi\otimes\ket{0}^{\otimes(N-6)}$
+admits a two-setting test under purity with copy count independent of $N$.
+No finite uniform test works even for inputs of rank at most two.
+\end{theorem}
+
+Chen et al.\ \cite[p.~6]{chen} separate uniqueness among pure states
+from uniqueness among all states for three embedded Pauli observables
+on a qutrit. Xin et al.\ \cite[p.~2, Class C]{xin} obtain such a separation
+for two-body marginals. Uniform settings also reveal higher correlations.
+Singlets reduce agreement in every setting to a single diagonal identity.
+
+\section{One law shared by two states}
+For $i<j$ put the unnormalized singlet $\ket{01}-\ket{10}$ on sites $i,j$.
+Write $12|34|56$ for the tensor product of the indicated pairs in site order.
+Let $V$ have the five columns
+\[
+ 12|34|56,\quad 12|36|45,\quad 14|23|56,\quad 16|23|45,\quad 16|25|34.
+\]
+Define
+\[
+ x=\begin{pmatrix}3\\-4\\-3\\-8\\-5\end{pmatrix},\qquad
+ Q=\begin{pmatrix}
+ 15&-9&-6&-19&-12\\
+ -9&16&8&27&16\\
+ -6&8&9&19&14\\
+ -19&27&19&54&35\\
+ -12&16&14&35&25
+ \end{pmatrix},\qquad
+ \psi=\frac{Vx}{\sqrt{596}},\quad \sigma=\frac{VQV^*}{596}.
+\]
+Elimination on $Q$ gives positive pivots
+$15,53/5,253/53,1438/759,1407/1438$, so $Q$ is positive definite.
+
+For a string $s$, each entry of row $r_s$ of $V$ is the product of
+$s_j-s_i$ over the three pairs. Only weight-three rows survive,
+and complementing every bit negates the row. For $z=(a,b,c,d,e)^t$
+the table gives all rows up to this sign. In each block the final column
+is both $(r_s x)^2$ and $r_sQr_s^t$, by substitution.
+\begin{center}
+\begin{tabular}{@{}clcrclc@{}}
+\toprule
+$s$&$r_s z$&square&&$s$&$r_s z$&square\\
+\midrule
+000111&$e$&25&&010101&$a-b-c+d-e$&49\\
+001011&$d-e$&9&&010110&$c-a$&36\\
+001101&$c-d$&25&&011001&$e-a$&64\\
+001110&$-c$&9&&011010&$a-b$&49\\
+010011&$b-d$&16&&011100&$b$&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The squares sum to $298$, giving $\|Vx\|^2=\tr(VQV^*)=596$.
+The rows recover $b,c,e,d,a$ in that order, so $V$ has rank five
+and $\sigma$ is mixed. Writing $h=V^*Vx$, we obtain
+\[
+ \psi^*\sigma\psi=\frac{h^t Qh}{596^2}=\frac{19798}{22201}.
+\]
+Direct expansion gives $(U\otimes U)(\ket{01}-\ket{10})=
+\det(U)(\ket{01}-\ket{10})$. Thus $U^{\otimes6}V=\det(U)^3 V$.
+Both density matrices are invariant under conjugation, so their common
+diagonal gives identical probabilities for every uniform setting.
+
+\section{Two bases determine the pure state}
+Let $H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Suppose a unit vector $w$ gives the same laws as $\psi$ at $I,H$.
+Both $w$ and $H^{\otimes6}w$ are supported on weight three.
+
+\paragraph{The support constraint.}
+We give the six-site argument for the balanced-weight characterization
+of Lyons and Walck \cite[Appendix, Lemma~1, p.~4]{lw}. We take invariance
+up to phase, as the determinant factor above requires.
+On strings of weight $j$ let $D$ sum over changing one $1$ to $0$, and
+let $R=D^*$ sum over changing one $0$ to $1$. Then $D+R$ is the
+sum of the six bit flips. Conjugating by $H^{\otimes6}$ makes it diagonal
+with entries $6-2j$, so $(D+R)w=0$. The two terms have different
+weights, hence $Dw=0$. On weight $j$,
+$DR-RD=(6-2j)I$, since flips at distinct sites cancel and there are
+$6-j$ zeros and $j$ ones. Thus $\|Ry\|^2=\|Dy\|^2+2\|y\|^2$ on weight
+two. It follows that $D$ maps weight three onto weight two.
+Its kernel there has dimension $\binom63-\binom62=5$. Every column of
+$V$ satisfies both support constraints by the determinant identity,
+so $w=Vz/\sqrt{596}$ for some $z\in\mathbb C^5$.
+
+\paragraph{Nine distances.}
+View the complex plane as a real inner product space.
+The table gives the squared distances from $0,a,d$ to $b,c,e$ as
+\[
+ \begin{pmatrix}16&9&25\\49&36&64\\16&25&9\end{pmatrix}.
+\]
+This is a rigidity problem for a complete bipartite framework
+(cf.\ \cite{cw}). Put $t=c-b$ and $s=e-b$. Subtracting squared
+distances gives
+\[
+ a\cdot t=3,\quad a\cdot s=-3,\qquad d\cdot t=-8,\quad d\cdot s=8.
+\]
+If $t+s=0$, then $c=b+t$ and $e=b-t$. Adding and subtracting the
+squared norms gives $|t|^2=1$ and $b\cdot t=-4$. Hence $b=-4t$.
+Now $a-b$ and $d-b$ have projections $7$ and $-4$ onto $t$, equal in
+absolute value to their lengths. Thus $z=tx$.
+
+Otherwise $a,d$ both lie on the line perpendicular to $t+s$. Their
+products with $t$ give $d=-8a/3$. Put $A=|a|^2$ and $B=a\cdot b$.
+The distances to $b$ give $A-2B=33$ and $64A/9+16B/3=0$, so $A=9$.
+Since $|a-y|=|a|+|y|$ for each $y=b,c,e$, all three lie on the
+ray opposite $a$. Their lengths force $z=(a/3)x$. Thus in every
+case $ww^*=\psi\psi^*$.
+
+\section{How small can the rank be?}
+Let $W$ be the column space of $V$. Every density matrix supported on $W$
+is invariant under common rotations, since they act by scalars there.
+Conversely, any density matrix giving the same two laws as a state on $W$
+is supported on $W$. Indeed, zero probabilities outside weight
+three in each basis force the same zeros for every eigenvector of
+positive eigenvalue. The support argument of Section~3 then applies.
+
+\begin{proposition}\label{rank}
+For any real unit vector $v\in W$, the minimum fidelity among states
+with the same uniform laws as $v$ is attained at rank at most two.
+\end{proposition}
+\begin{proof}
+The feasible set is compact and nonempty. Average a minimizer with its
+complex conjugate. This preserves positivity, the diagonal, support on
+$W$ and fidelity to $v$. The resulting real matrix $A$ has rank at most
+four. Otherwise it is positive definite on $W$ and has fidelity $f<1$
+since its five positive eigenvalues sum to one. For sufficiently small
+$s>0$, $(1+s)A-svv^t$ would then be feasible with fidelity $f-s(1-f)$.
+
+Write $A=\sum_{j=1}^4 u_j u_j^t$ with real $u_j\in W$, allowing zeros.
+Pair the columns as $z_1=u_1+i u_2$ and $z_2=u_3+i u_4$.
+The positive matrix $z_1 z_1^*+z_2 z_2^*$ has real part $A$, hence
+the same diagonal, trace and fidelity. Its range lies in $W$.
+\end{proof}
+
+\begin{corollary}\label{explicit}
+There is a rank-two state with all the uniform laws of $\psi$ and
+fidelity $f_2=5132119/9546430$.
+\end{corollary}
+\begin{proof}
+For $t=1837/430$ put $B=tQ-(t-1)xx^t$. Direct multiplication gives
+\[
+ Q^{-1}x=(55,-35,-450,-279,410)^t/1407,\qquad
+ x^tQ^{-1}x=1837/1407=t/(t-1).
+\]
+Thus $Q^{-1/2}BQ^{-1/2}$ is $t$ times the orthogonal projection
+onto $(Q^{-1/2}x)^\perp$. The rank-four matrix $VBV^*/596$ is
+positive semidefinite with the original diagonal, by the affine
+combination defining $B$. Its fidelity is
+$1+t(19798/22201-1)=f_2$. Pair the four real vectors in its
+factorization as in Proposition~\ref{rank}. Rank one is impossible by pure
+uniqueness and $f_2<1$. We need no optimality assumption on $f_2$.
+\end{proof}
+
+\section{From uniqueness to certification}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $S(w)$ for the two lists of 64 probabilities at $I,H$ on six
+qubits. Set $\eta=(1-q)/2$. Among unit vectors with $|\psi^*w|^2\le1-\eta$, the minimum
+$\delta$ of $\|S(w)-S(\psi)\|_\infty$ is positive by compactness,
+continuity and the uniqueness just proved.
+
+For $k=N-6\ge0$ set $v=\psi\otimes\ket{0}^{\otimes k}$. Record the
+first-six marginals at $I,H$ and the probability $p$ that the last
+$k$ computational bits are all zero. We claim that every pure input
+of fidelity at most $q$ differs from the target in one of these
+129 probabilities by at least
+\[
+ g=\min\{\eta,\delta/2\}.
+\]
+Indeed, if $1-p\ge g$ we are done. Otherwise the normalized slice $w$
+at trailing string $0^k$ satisfies
+$|\psi^*w|^2=F/p\le q/(1-\eta)<1-\eta$, since $q=1-2\eta$.
+Tracing out the last sites gives $pww^*$ plus a positive matrix of trace
+$1-p$, since different trailing strings are orthogonal. This marginal
+is independent of the unitary applied to the discarded sites. Its event
+probabilities differ from those of $w$ by at most $1-p$ in either
+setting. Hence some difference from the target is at least
+$\delta-(1-p)\ge g$.
+
+For a pure input vector $u$, choose its phase so that
+$v^*u=\sqrt F$. For every event projector $E$,
+\[
+ |u^*Eu-v^*Ev|\le 2\|u-v\|=2\sqrt{2(1-\sqrt F)}\le 2\sqrt{2(1-F)}.
+\]
+This follows by adding and subtracting $v^*Eu$ and using $\|E\|\le1$.
+Our choice of $\epsilon$ lies in the required interval and gives
+$1-8N\sqrt\epsilon=q$.
+For all sufficiently large $N$, $2\sqrt{2\epsilon}<g/4$.
+Thus every input under the high-fidelity pure promise has all 129
+differences below $g/4$.
+
+Use $m=\lceil 1548/g^2\rceil$ copies per setting and accept if every
+empirical difference from the target is below $g/2$. Each frequency
+has variance at most $1/(4m)$. By Chebyshev's inequality and a union
+bound, the probability that any estimation error reaches $g/4$ is at
+most $129\cdot4/(mg^2)\le1/3$. On the complementary event both
+decisions are correct. The bound depends only on the six-qubit gap.
+
+Finally, append the same zero qubits to the state of Corollary~\ref{explicit}.
+Its rank stays two, fidelity stays below $q$ and the full laws still agree,
+since each acquires the same
+independent trailing distribution. Fixing a classical seed and a
+transcript fixes every setting along that transcript. Its probability
+is the product of identical one-step factors for the two states.
+Summing over accepting transcripts and averaging over the seed preserves
+equality. The target requires acceptance at least $2/3$ and the mixed
+state at most $1/3$.
+\end{proof}
+
+For instance, $q=9/10$ gives $\epsilon=1/(6400N^2)$.
+At that cutoff the rank-five state of Section~2 also suffices.
+
+\begin{corollary}
+For six-qubit unit targets in $W$, uniqueness among all density matrices
+from the uniform laws is equivalent to uniqueness among states of
+rank at most two.
+\end{corollary}
+\begin{proof}
+If a target vector is not real up to phase, its conjugate already gives
+a distinct pure state with the same diagonal in $W$. Otherwise take a
+real representative. Any different compatible state has fidelity less
+than one, since a state with fidelity one has all its trace on the
+target line. Proposition~\ref{rank} gives a witness of rank at most two.
+The reverse implication for failure of uniqueness is immediate.
+\end{proof}
+
+\paragraph{Other cases in the posing paper.}
+The two-qubit example of \cite[Supplementary Materials, pp.~3--4]{mao}
+already has two distinct pure states sharing the data. They are swaps
+of one another, since swapping interchanges the opposite eigenvalue
+assignments for $X\otimes Z$ and $Z\otimes X$ (Pauli matrices $X,Z$).
+The joint eigenspaces are lines by the two independent stabilizers.
+Each one-site marginal is maximally mixed, as every nonidentity one-site
+Pauli anticommutes with one of these operators. In any common basis the
+two marginal laws agree, forcing the probabilities of $01$
+and $10$ to agree. Swapping preserves the law, so even pure
+uniqueness fails there.
+
+This construction leaves the stabilizer promise in Conjecture~1 and
+the even-chain graph-state question in \cite[Supplementary Materials,
+p.~2]{mao} undecided. Indeed, a stabilizer state's nonzero computational
+probabilities are equal. To see this, expand its projector as the average
+of its stabilizer group, by multiplying the commuting generator
+projectors $(I+P_i)/2$. Only diagonal elements contribute to a diagonal
+entry. Here the $P_i$ are independent commuting Pauli generators.
+The signs of diagonal elements at each string form a character, whose sum is the
+diagonal subgroup size or zero by cancellation. Our table has unequal
+positive entries, even after padding. The odd-chain guarantee of
+\cite[Theorem~1]{mao} concerns different targets.
+
+\paragraph{Formal coverage.}
+In \lean{Refutation}, \texttt{six\_qubit\_exact} gives two-basis pure
+uniqueness, equality of all uniform laws and fidelity $19798/22201$
+for the pair in Section~2.
+The declaration \texttt{result} negates the universal implication
+\texttt{claim} in \lean{Protocol}, allowing randomized adaptive tests.
+The dimension argument, rank reduction, range of cutoffs, marginal
+estimate, uniform copy bound and comparisons are written proofs.
+The accompanying \texttt{check.py} verifies the matrix arithmetic in
+Sections~2 and~4 with rational numbers.
+
+\begin{thebibliography}{9}
+\bibitem{mao}
+L. Mao, Y. Wang, Y. Gu and C. Li,
+\emph{Certifying Quantum States with Uniform Measurements},
+Chinese Phys. Lett. \textbf{43}, 070601 (2026).
+\href{https://doi.org/10.1088/0256-307X/43/7/070601}{doi:10.1088/0256-307X/43/7/070601}.
+Locators follow \href{https://arxiv.org/pdf/2508.09259v2}{arXiv:2508.09259v2}.
+\bibitem{chen}
+J. Chen, H. Dawkins, Z. Ji, N. Johnston, D. Kribs, F. Shultz and B. Zeng,
+\emph{Uniqueness of Quantum States Compatible with Given Measurement Results},
+Phys. Rev. A \textbf{88}, 012109 (2013).
+\href{https://doi.org/10.1103/PhysRevA.88.012109}{doi:10.1103/PhysRevA.88.012109}.
+\href{https://arxiv.org/pdf/1212.3503v2}{arXiv:1212.3503v2}.
+\bibitem{xin}
+T. Xin, D. Lu, J. Klassen, N. Yu, Z. Ji, J. Chen, X. Ma, G. Long,
+B. Zeng and R. Laflamme, \emph{Quantum state tomography via reduced
+density matrices}, \href{https://arxiv.org/pdf/1604.02046v1}{arXiv:1604.02046v1} (2016).
+\bibitem{cw}
+R. Connelly and W. Whiteley,
+\emph{Second-Order Rigidity and Prestress Stability for Tensegrity Frameworks},
+SIAM J. Discrete Math. \textbf{9}, 453--491 (1996).
+\href{https://doi.org/10.1137/S0895480192229236}{doi:10.1137/S0895480192229236}.
+\bibitem{lw}
+D. W. Lyons and S. N. Walck, \emph{Entanglement verification using
+local unitary stabilizers},
+\href{https://arxiv.org/pdf/1303.6497v2}{arXiv:1303.6497v2} (2013).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

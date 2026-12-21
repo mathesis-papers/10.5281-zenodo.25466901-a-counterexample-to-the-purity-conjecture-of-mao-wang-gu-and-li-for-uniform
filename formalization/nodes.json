@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:mao-wang-gu-li-2026-uniform-purity-certification:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "e2d3aa22294d05913c1b81e1f92b70a2fc277dbd",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/Refutation.lean"
+      },
+      "lineage": "collected:mao-wang-gu-li-2026-uniform-purity-certification:s1",
+      "macros": {
+        "\\ket": "|#1\\rangle",
+        "\\lean": "\\href{https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/#1.lean}{\\texttt{#1.lean}}",
+        "\\tr": "\\operatorname{tr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mao-wang-gu-li-2026-uniform-purity-certification",
+      "scope": "in_scope",
+      "statement": "There exists a six-qubit unit vector $\\psi$ for which the following holds.\nFix a cutoff $5132119/9546430<q<1$ and set $\\epsilon=(1-q)^2/(64N^2)$.\nFor all sufficiently large $N$ the target $\\psi\\otimes\\ket{0}^{\\otimes(N-6)}$\nadmits a two-setting test under purity with copy count independent of $N$.\nNo finite uniform test works even for inputs of rank at most two.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification",
+      "toolchain": null,
+      "version": 1,
+      "work": "mao-wang-gu-li-2026-uniform-purity-certification"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:mao-wang-gu-li-2026-uniform-purity-certification:1:s2",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "e2d3aa22294d05913c1b81e1f92b70a2fc277dbd",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/Refutation.lean"
+      },
+      "lineage": "collected:mao-wang-gu-li-2026-uniform-purity-certification:s2",
+      "macros": {
+        "\\ket": "|#1\\rangle",
+        "\\lean": "\\href{https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/#1.lean}{\\texttt{#1.lean}}",
+        "\\tr": "\\operatorname{tr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mao-wang-gu-li-2026-uniform-purity-certification",
+      "scope": "in_scope",
+      "statement": "For any real unit vector $v\\in W$, the minimum fidelity among states\nwith the same uniform laws as $v$ is attained at rank at most two.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification",
+      "toolchain": null,
+      "version": 1,
+      "work": "mao-wang-gu-li-2026-uniform-purity-certification"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:mao-wang-gu-li-2026-uniform-purity-certification:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "e2d3aa22294d05913c1b81e1f92b70a2fc277dbd",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/Refutation.lean"
+      },
+      "lineage": "collected:mao-wang-gu-li-2026-uniform-purity-certification:s3",
+      "macros": {
+        "\\ket": "|#1\\rangle",
+        "\\lean": "\\href{https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/#1.lean}{\\texttt{#1.lean}}",
+        "\\tr": "\\operatorname{tr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mao-wang-gu-li-2026-uniform-purity-certification",
+      "scope": "in_scope",
+      "statement": "There is a rank-two state with all the uniform laws of $\\psi$ and\nfidelity $f_2=5132119/9546430$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification",
+      "toolchain": null,
+      "version": 1,
+      "work": "mao-wang-gu-li-2026-uniform-purity-certification"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:mao-wang-gu-li-2026-uniform-purity-certification:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "e2d3aa22294d05913c1b81e1f92b70a2fc277dbd",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/Refutation.lean"
+      },
+      "lineage": "collected:mao-wang-gu-li-2026-uniform-purity-certification:s4",
+      "macros": {
+        "\\ket": "|#1\\rangle",
+        "\\lean": "\\href{https://github.com/the-omega-institute/trureturing/blob/e2d3aa22294d05913c1b81e1f92b70a2fc277dbd/D5/S3/Quantum/Measurement/UniformCertification/#1.lean}{\\texttt{#1.lean}}",
+        "\\tr": "\\operatorname{tr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mao-wang-gu-li-2026-uniform-purity-certification",
+      "scope": "in_scope",
+      "statement": "For six-qubit unit targets in $W$, uniqueness among all density matrices\nfrom the uniform laws is equivalent to uniqueness among states of\nrank at most two.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification",
+      "toolchain": null,
+      "version": 1,
+      "work": "mao-wang-gu-li-2026-uniform-purity-certification"
+    }
+  ]
+}

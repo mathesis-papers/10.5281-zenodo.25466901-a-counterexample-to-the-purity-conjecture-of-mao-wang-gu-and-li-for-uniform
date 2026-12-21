@@ -5,13 +5,15 @@
 We refute Conjecture 2 of Mao, Wang, Gu and Li (arXiv:2508.09259v2, Supplementary Materials, p. 2, Two Conjectures) for finite-copy uniform certification at linked fidelity thresholds by constructing a six-qubit singlet and a rank-two state with identical laws in every common basis. Two bases determine the singlet among pure states. The rank-two state has fidelity 5132119/9546430. For each fixed rejection cutoff strictly between this value and one, appending zero qubits gives a test under purity with a constant copy bound for all sufficiently large registers.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25466902](https://doi.org/10.5281/zenodo.25466902)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25466901](https://doi.org/10.5281/zenodo.25466901)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [mao-wang-gu-li-2026-uniform-purity-certification](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mao-wang-gu-li-2026-uniform-purity-certification?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mao-wang-gu-li-2026-uniform-purity-certification?version=1
+Haobo Ma, Wenlin Zhang (2026). A counterexample to the purity conjecture of Mao, Wang, Gu and Li for uniform certification. Mathesis, version 1. https://doi.org/10.5281/zenodo.25466902
 
 ## Statement progress
 
